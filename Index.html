@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Де дешевше? — порівняння цін на одяг від провідних брендів. Знайди найкращу ціну без зайвих зусиль.">
+  <title>Де дешевше? — Порівняння цін на одяг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header" role="banner">
+    <div class="header__inner container">
+
+      <a href="#" class="logo" aria-label="Де дешевше — на головну">
+        <span class="logo__mark">Де</span>
+        <span class="logo__text">Дешевше?</span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Головна навігація">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#catalog">Каталог</a></li>
+          <li><a class="nav__link" href="#about">Про нас</a></li>
+          <li><a class="nav__link" href="#contact">Контакти</a></li>
+          <li><a class="nav__link nav__link--cta" href="#register">Реєстрація</a></li>
+        </ul>
+      </nav>
+
+      <button
+        class="burger"
+        id="burger-btn"
+        aria-label="Відкрити мобільне меню"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Мобільне меню">
+    <button class="mobile-menu__close" id="close-menu-btn" aria-label="Закрити меню">✕</button>
+    <nav aria-label="Мобільна навігація">
+      <ul class="mobile-menu__list">
+        <li><a class="mobile-menu__link" href="#catalog">Каталог</a></li>
+        <li><a class="mobile-menu__link" href="#about">Про нас</a></li>
+        <li><a class="mobile-menu__link" href="#contact">Контакти</a></li>
+        <li><a class="mobile-menu__link mobile-menu__link--cta" href="#register">Реєстрація</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <main id="main-content">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <h1 class="hero__title" id="hero-title">
+          Знайди найкращу<br><em>ціну на одяг</em>
+        </h1>
+        <p class="hero__subtitle">Порівнюємо Zara, H&amp;M, Nike, Adidas та десятки інших брендів — щоб ти платив менше.</p>
+        <a href="#catalog" class="btn btn--primary">
+          <span>Переглянути каталог</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="section-title" id="catalog-title">Каталог товарів</h2>
+        <p class="section-sub">Обери категорію або переглянь усі пропозиції</p>
+
+        <div class="filters" role="group" aria-label="Фільтр за категорією">
+          <button class="filter-btn filter-btn--active" data-filter="all">Всі</button>
+          <button class="filter-btn" data-filter="cheap">Бюджетні</button>
+          <button class="filter-btn" data-filter="expensive">Преміум</button>
+          <button class="filter-btn" data-filter="sport">Спорт</button>
+        </div>
+
+        <div class="loader" id="loader" aria-live="polite" aria-label="Завантаження товарів">
+          <span class="loader__dot"></span>
+          <span class="loader__dot"></span>
+          <span class="loader__dot"></span>
+        </div>
+
+        <div class="products-grid" id="items-grid" aria-live="polite" aria-label="Список товарів"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about__inner">
+        <div class="about__text">
+          <h2 class="section-title" id="about-title">Про сервіс</h2>
+          <p>«Де Дешевше?» — це агрегатор цін на одяг від популярних брендів. Ми збираємо актуальні ціни та допомагаємо тобі знаходити найвигідніші пропозиції без перегляду десятків сайтів.</p>
+          <ul class="about__list">
+            <li>
+              <span class="about__icon" aria-hidden="true">⚡</span>
+              <span>Оновлення цін щодня</span>
+            </li>
+            <li>
+              <span class="about__icon" aria-hidden="true">🔍</span>
+              <span>Понад 500 брендів у базі</span>
+            </li>
+            <li>
+              <span class="about__icon" aria-hidden="true">💳</span>
+              <span>Безкоштовно та без реклами</span>
+            </li>
+          </ul>
+        </div>
+        <div class="about__visual" aria-hidden="true">
+          <div class="about__badge">500+</div>
+          <p class="about__badge-label">брендів</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <h2 class="section-title" id="contact-title">Зв'яжіться з нами</h2>
+        <p class="section-sub">Є питання? Залиште заявку — ми відповімо протягом доби.</p>
+
+        <form class="form" id="contact-form" novalidate aria-label="Форма зворотного зв'язку">
+          <div class="form__group">
+            <label class="form__label" for="name">Ім'я</label>
+            <input
+              class="form__input"
+              id="name"
+              type="text"
+              name="name"
+              placeholder="Ваше ім'я"
+              required
+              minlength="2"
+              autocomplete="given-name"
+            >
+            <span class="form__error" role="alert">Введіть ім'я (мінімум 2 символи)</span>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input
+              class="form__input"
+              id="email"
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+            >
+            <span class="form__error" role="alert">Введіть коректний email</span>
+          </div>
+
+          <div class="form__group">
+            <label class="form__label" for="phone">Телефон</label>
+            <input
+              class="form__input"
+              id="phone"
+              type="tel"
+              name="phone"
+              placeholder="+380XXXXXXXXX"
+              pattern="^\+380[0-9]{9}$"
+              autocomplete="tel"
+            >
+            <span class="form__error" role="alert">Формат: +380XXXXXXXXX</span>
+          </div>
+
+          <div class="form__group form__group--full">
+            <label class="form__label" for="message">Повідомлення</label>
+            <textarea
+              class="form__input form__textarea"
+              id="message"
+              name="message"
+              placeholder="Ваше повідомлення..."
+              rows="4"
+              required
+              minlength="10"
+            ></textarea>
+            <span class="form__error" role="alert">Повідомлення повинно містити щонайменше 10 символів</span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--submit" id="submit-btn">
+            <span class="btn__text">Відправити</span>
+            <svg class="btn__spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="register" id="register" aria-labelledby="register-title">
+      <div class="container">
+        <h2 class="section-title" id="register-title">Реєстрація</h2>
+        <p class="section-sub">Отримуй персональні підбірки та сповіщення про знижки</p>
+
+        <form class="form form--register" id="register-form" novalidate aria-label="Форма реєстрації">
+          <div class="form__group">
+            <label class="form__label" for="reg-email">Email</label>
+            <input
+              class="form__input"
+              id="reg-email"
+              type="email"
+              name="email"
+              placeholder="your@email.com"
+              required
+              autocomplete="email"
+            >
+            <span class="form__error" role="alert">Введіть коректний email</span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="reg-phone">Телефон</label>
+            <input
+              class="form__input"
+              id="reg-phone"
+              type="tel"
+              name="phone"
+              placeholder="+380XXXXXXXXX"
+              pattern="^\+380[0-9]{9}$"
+              autocomplete="tel"
+            >
+            <span class="form__error" role="alert">Формат: +380XXXXXXXXX</span>
+          </div>
+          <button type="submit" class="btn btn--primary btn--submit" id="register-btn">
+            <span class="btn__text">Зареєструватися</span>
+            <svg class="btn__spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <p class="footer__copy">&copy; 2025 Де Дешевше? Всі права захищені.</p>
+      <nav class="footer__nav" aria-label="Навігація підвалу">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">Про нас</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
